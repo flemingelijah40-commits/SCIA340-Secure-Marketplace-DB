@@ -19,7 +19,7 @@ A defense-in-depth PostgreSQL database security architecture and Python/Tkinter 
 - Python 3.11 or newer
 
 ## Setup & Execution Instructions
-1. Copy .env.example to .env and enter your local PostgreSQL connection details.
+1. Copy .env.example to .env and set DB_PASSWORD to match the app_user password in sql/02_roles_and_grants.sql (default: ChangeThisInDevOnly_Placeholder!).
 2. Create the database and apply the SQL scripts in order:
    psql -U postgres -c "CREATE DATABASE marketplace_db;"
    psql -U postgres -d marketplace_db -f sql/01_schema.sql
@@ -37,5 +37,6 @@ A defense-in-depth PostgreSQL database security architecture and Python/Tkinter 
 
 ## Backup & Recovery Verification
 pg_dump -U postgres -Fc -d marketplace_db -f backups/marketplace_backup.dump
-psql -U postgres -c "CREATE DATABASE marketplace_restore_test;"
+psql -U postgres -c "CREATE DATABASE marketplace_restore_test OWNER db_owner;"
 pg_restore -U postgres --no-owner --role=db_owner -d marketplace_restore_test backups/marketplace_backup.dump
+
